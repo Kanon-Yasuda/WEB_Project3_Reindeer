@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: snow;
+    color: darkgreen;
+}
+
+header {
+    background-color: darkgreen;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+main {
+    padding: 30px;
+    text-align: center;
+}
+
+.welcome,
+.game-info,
+.leaderboard-info {
+    background-color: white;
+    border: 2px solid lightblue;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 650px;
+}
+
+h2 {
+    color: crimson;
+}
+
+input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid lightblue;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 300px;
+}
+
+label {
+    font-weight: bold;
+}
+
+.button,
+button {
+    display: inline-block;
+    background-color: forestgreen;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.button:hover,
+button:hover {
+    background-color: crimson;
+}
+
+footer {
+    background-color: darkgreen;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
