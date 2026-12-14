@@ -6,8 +6,40 @@
 <body>
 
 <header>
-<h1>My Website</h1>
+<h1>Reindeer Games Login</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="register.html">Sign Up</a>
+<a href="game.html">Play Game</a>
+<a href="leaderboard.html">Leaderboard</a>
+</nav>
 </header>
+
+<main>
+<section class="welcome">
+<h2>Login</h2>
+<p>Welcome back! Sign in to play Reindeer Games.</p>
+
+<form action="api/auth.php" method="POST">
+<input type="hidden" name="action" value="login">
+
+<p>
+<label for="email">Email:</label><br>
+<input type="email" id="email" name="email" required>
+</p>
+
+<p>
+<label for="password">Password:</label><br>
+<input type="password" id="password" name="password" required>
+</p>
+
+<button type="submit" class="button">Login</button>
+</form>
+
+<p>Don't have an account? <a href="register.html">Sign up here</a>.</p>
+</section>
+</main>
 
 </body>
 </html>

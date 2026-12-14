@@ -1,13 +1,55 @@
 <!DOCTYPE html>
 <head>
-<title>registar</title>
+<title>Registar</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-<h1>My Website</h1>
+<h1>Reindeer Games Register</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="register.html">Sign Up</a>
+<a href="game.html">Play Game</a>
+<a href="leaderboard.html">Leaderboard</a>
+</nav>
 </header>
+
+<main>
+<section class="welcome">
+<h2>Create an Account</h2>
+<p>Join Reindeer Games and compete with other players!</p>
+
+<form action="api/auth.php" method="POST">
+<input type="hidden" name="action" value="register">
+
+<p>
+<label for="username">Username:</label><br>
+<input type="text" id="username" name="username" required>
+</p>
+
+<p>
+<label for="email">Email:</label><br>
+<input type="email" id="email" name="email" required>
+</p>
+
+<p>
+<label for="password">Password:</label><br>
+<input type="password" id="password" name="password" required>
+</p>
+
+<p>
+<label for="confirm_password">Confirm Password:</label><br>
+<input type="password" id="confirm_password" name="confirm_password" required>
+</p>
+
+<button type="submit" class="button">Create Account</button>
+</form>
+
+<p>Already have an account? <a href="login.html">Login here</a>.</p>
+</section>
+</main>
 
 </body>
 </html>
