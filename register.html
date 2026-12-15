@@ -24,6 +24,8 @@
 <form action="api/auth.php" method="POST">
 <input type="hidden" name="action" value="register">
 
+<p id="error-message" style="color: crimson;"></p>
+
 <p>
 <label for="username">Username:</label><br>
 <input type="text" id="username" name="username" required>
@@ -49,6 +51,25 @@
 
 <p>Already have an account? <a href="login.html">Login here</a>.</p>
 </section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const error = params.get("error");
+
+const messages = {
+missing: "Please fill in all required fields.",
+email: "Please enter a valid email address.",
+password: "Your password must contain at least 8 characters.",
+match: "Your passwords do not match.",
+exists: "That username or email is already registered.",
+database: "There was a problem saving your account. Please try again."
+};
+
+if (messages[error]) {
+document.getElementById("error-message").textContent = messages[error];
+}
+</script>
+
 </main>
 
 </body>

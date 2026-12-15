@@ -6,8 +6,57 @@
 <body>
 
 <header>
-<h1>My Website</h1>
+<h1>Reindeer Games</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="register.html">Sign Up</a>
+<a href="game.html">Play Game</a>
+<a href="leaderboard.html">Leaderboard</a>
+</nav>
 </header>
+
+<main class="game-page">
+<section class="game-panel">
+<h2>Holiday Puzzle Challenge</h2>
+<p>Put the picture back together by moving the tiles.</p>
+
+<div class="game-controls">
+<label for="board-size">Board Size:</label>
+<select id="board-size">
+<option value="3">3 x 3</option>
+<option value="4" selected>4 x 4</option>
+<option value="6">6 x 6</option>
+<option value="8">8 x 8</option>
+<option value="10">10 x 10</option>
+</select>
+
+<label for="image-mode">Picture:</label>
+<select id="image-mode">
+<option value="tree">Christmas Tree</option>
+<option value="snowman">Snowman</option>
+<option value="reindeer">Reindeer</option>
+</select>
+</div>
+
+<div class="game-stats">
+<p>Moves: <span id="moves">0</span></p>
+<p>Time: <span id="timer">00:00</span></p>
+</div>
+
+<div id="puzzle-board" class="puzzle-board"
+aria-label="Sliding puzzle board"></div>
+
+<div class="game-buttons">
+<button id="shuffle-button">Shuffle</button>
+<button id="reset-button">Reset</button>
+</div>
+
+<p id="game-message" role="status" aria-live="polite">
+Press Shuffle to start!
+</p>
+</section>
+</main>
 
 </body>
 </html>
