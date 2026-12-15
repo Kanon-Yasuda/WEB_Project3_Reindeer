@@ -255,8 +255,16 @@ renderBoard();
 }
 
 async function finishGame() {
-finished = true;
-stopTimer();
+fetch("api/save_score.php", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+moves: moves,
+time: elapsedTime
+})
+});
 
 message.textContent = "You solved the puzzle! Great job!";
 
