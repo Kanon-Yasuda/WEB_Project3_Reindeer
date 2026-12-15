@@ -1,154 +1,237 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-<title>game</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reindeer Games</title>
 <link rel="stylesheet" href="styles.css">
+
 </head>
+
 <body>
 
 <header>
-<h1>Reindeer Games</h1>
-<nav>
-<a href="index.html">Home</a>
-<a href="login.html">Login</a>
-<a href="register.html">Sign Up</a>
-<a href="game.html">Play Game</a>
-<a href="leaderboard.php">Leaderboard</a>
-</nav>
+    <h1>Reindeer Games</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="game.html">Play Game</a>
+        <a href="leaderboard.php">Leaderboard</a>
+    </nav>
 </header>
 
 <div class="mode-buttons">
-<button id="story-mode-button">Single Player Story</button>
-<button id="multiplayer-mode-button">Multiplayer</button>
-</div>
-
-
-<section id="story-mode" class="game-panel">
-
-<h2>Christmas Story Mode</h2>
-
-<div class="story-box">
-<h3 id="story-progress">Chapter 1 of 5</h3>
-<p id="story-text">
-Help Santa prepare for Christmas!
-</p>
+    <button id="story-mode-button">Christmas Story Mode</button>
+    <button id="multiplayer-mode-button">Multiplayer</button>
 </div>
 
 <main class="game-page">
-<section class="game-panel">
-<h2>Holiday Puzzle Challenge</h2>
-<p>Put the picture back together by moving the tiles.</p>
 
-<div class="game-controls">
-<label for="board-size">Board Size:</label>
-<select id="board-size">
-<option value="3">3 x 3</option>
-<option value="4" selected>4 x 4</option>
-<option value="6">6 x 6</option>
-<option value="8">8 x 8</option>
-<option value="10">10 x 10</option>
-</select>
+    <!-- CHRISTMAS STORY MODE -->
 
-<label for="image-mode">Picture:</label>
-<select id="image-mode">
-<option value="tree">Christmas Tree</option>
-<option value="snowman">Snowman</option>
-<option value="reindeer">Reindeer</option>
-</select>
-</div>
+    <section id="story-mode" class="game-panel">
 
-<div class="game-stats">
-<p>Moves: <span id="moves">0</span></p>
-<p>Time: <span id="timer">00:00</span></p>
-</div>
+        <h2>Christmas Story Mode</h2>
 
-<div id="puzzle-board" class="puzzle-board"
-aria-label="Sliding puzzle board"></div>
+        <div class="story-box">
+            <h3 id="story-progress">Chapter 1 of 5</h3>
 
-<div class="game-buttons">
-<button id="shuffle-button">Shuffle</button>
-<button id="reset-button">Reset</button>
-</div>
+            <p id="story-text">
+                The North Pole needs your help! Solve the puzzles
+                to help Santa prepare for Christmas.
+            </p>
 
-<div class="game-buttons">
-<button id="hint-button">Use Hint</button>
-<button id="power-shuffle-button">Shuffle Power-up</button>
-<button id="sound-button">Start Music</button>
-<button id="stop-sound-button">Stop Music</button>
-</div>
+            <p id="story-objective">
+                Objective: Complete the puzzle to continue the story.
+            </p>
+        </div>
 
-<label for="theme-select">Theme:</label>
-<select id="theme-select">
-<option value="auto">Automatic</option>
-<option value="day">Day</option>
-<option value="night">Night</option>
-<option value="festive">Festive</option>
-</select>
+        <section class="game-panel">
 
-<p id="powerup-count"></p>
-<p id="gift-list"></p>
-<p id="feature-message" role="status"></p>
+            <h2>Holiday Puzzle Challenge</h2>
 
-<p id="game-message" role="status" aria-live="polite">
-Press Shuffle to start!
-</p>
-</section>
+            <p>Move the tiles to put the Christmas picture back together.</p>
 
-<section id="multiplayer-mode" class="game-panel" hidden>
+            <div class="game-controls">
 
-<h2>Play Against Another Reindeer!</h2>
-<p>Find another player and compete to solve the same puzzle.</p>
+                <label for="board-size">Board Size:</label>
 
-<div class="game-controls">
-<label for="match-size">Board Size:</label>
-<select id="match-size">
-<option value="3">3 x 3</option>
-<option value="4" selected>4 x 4</option>
-<option value="6">6 x 6</option>
-<option value="8">8 x 8</option>
-<option value="10">10 x 10</option>
-</select>
+                <select id="board-size">
+                    <option value="3">3 x 3</option>
+                    <option value="4" selected>4 x 4</option>
+                    <option value="6">6 x 6</option>
+                    <option value="8">8 x 8</option>
+                    <option value="10">10 x 10</option>
+                </select>
 
-<label for="match-mode">Picture:</label>
-<select id="match-mode">
-<option value="tree">Christmas Tree</option>
-<option value="snowman">Snowman</option>
-<option value="reindeer">Reindeer</option>
-</select>
+                <label for="image-mode">Picture:</label>
 
-<label for="competition-type">Competition:</label>
-<select id="competition-type">
-<option value="speed">Fastest Time</option>
-<option value="moves">Fewest Moves</option>
-</select>
-</div>
+                <select id="image-mode">
+                    <option value="tree">Christmas Tree</option>
+                    <option value="snowman">Snowman</option>
+                    <option value="reindeer">Reindeer</option>
+                </select>
 
-<button id="find-match">Find Match</button>
+            </div>
 
-<h3>Match Status</h3>
-<p id="match-status" role="status" aria-live="polite">
-Choose your settings and find an opponent.
-</p>
+            <div class="game-stats">
+                <p>Moves: <span id="moves">0</span></p>
+                <p>Time: <span id="timer">00:00</span></p>
+            </div>
 
-<p id="match-info"></p>
-        
-<h3>Match Board</h3>
-<pre id="match-board" aria-label="Multiplayer board"></pre>
+            <div
+                id="puzzle-board"
+                class="puzzle-board"
+                aria-label="Christmas sliding puzzle">
+            </div>
 
-</section>
+            <div class="game-buttons">
+                <button id="shuffle-button">New Puzzle</button>
+                <button id="reset-button">Reset</button>
+                <button id="hint-button">Holiday Hint</button>
+            </div>
+
+            <div class="game-buttons">
+                <button id="power-shuffle-button">Magic Shuffle</button>
+                <button id="relay-button">Relay Shuffle</button>
+                <button id="chain-button">Chain Reaction</button>
+            </div>
+
+            <p id="game-message" role="status" aria-live="polite">
+                Good luck! Solve the puzzle!
+            </p>
+
+        </section>
+
+        <!-- HOLIDAY FEATURES -->
+
+        <section class="feature-box">
+
+            <h2>Holiday Magic</h2>
+
+            <label for="theme-select">Choose a Theme:</label>
+
+            <select id="theme-select">
+                <option value="auto">Automatic</option>
+                <option value="day">Day</option>
+                <option value="night">Night</option>
+                <option value="festive">Festive</option>
+            </select>
+
+            <p id="powerup-count">
+                Loading power-ups...
+            </p>
+
+            <h3>Gift Rewards</h3>
+
+            <p id="gift-list">
+                Loading gifts...
+            </p>
+
+            <div class="game-buttons">
+                <button id="sound-button">Play Holiday Music</button>
+                <button id="stop-sound-button">Stop Music</button>
+            </div>
+
+            <p id="feature-message" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </section>
+
+    <!-- MULTIPLAYER MODE -->
+
+    <section id="multiplayer-mode" class="game-panel" hidden>
+
+        <h2>Reindeer Multiplayer Challenge</h2>
+
+        <p>
+            Find another player and race to complete the same puzzle.
+            You can compete for the fastest time or the fewest moves.
+        </p>
+
+        <div class="multiplayer-box">
+
+            <h3>Match Settings</h3>
+
+            <div class="game-controls">
+
+                <label for="match-size">Board Size:</label>
+
+                <select id="match-size">
+                    <option value="3">3 x 3</option>
+                    <option value="4" selected>4 x 4</option>
+                    <option value="6">6 x 6</option>
+                    <option value="8">8 x 8</option>
+                    <option value="10">10 x 10</option>
+                </select>
+
+                <label for="match-mode">Picture:</label>
+
+                <select id="match-mode">
+                    <option value="tree">Christmas Tree</option>
+                    <option value="snowman">Snowman</option>
+                    <option value="reindeer">Reindeer</option>
+                </select>
+
+                <label for="competition-type">Competition:</label>
+
+                <select id="competition-type">
+                    <option value="speed">Fastest Time</option>
+                    <option value="moves">Fewest Moves</option>
+                </select>
+
+            </div>
+
+            <button id="find-match">Find Match</button>
+
+            <h3>Match Status</h3>
+
+            <p id="match-status" role="status" aria-live="polite">
+                Choose your settings and find an opponent.
+            </p>
+
+            <p id="match-info"></p>
+
+            <h3>Your Match Puzzle</h3>
+
+            <div
+                id="match-puzzle-board"
+                class="match-puzzle-board"
+                aria-label="Multiplayer puzzle board">
+            </div>
+
+            <p id="match-board-message">
+                Find an opponent to begin.
+            </p>
+
+            <p id="match-result"></p>
+
+        </div>
+
+    </section>
+
 </main>
 
 <div id="celebration" aria-hidden="true">
-<span>❄</span><span>🎁</span><span>❄</span>
-<span>⭐</span><span>🎄</span><span>❄</span>
-<span>🎁</span><span>⭐</span><span>❄</span>
-<span>🎄</span><span>❄</span><span>🎁</span>
+    <div id="celebration-message">
+        🎄 Merry Christmas! 🎁
+        <p>You completed the puzzle!</p>
+        ⭐ ❄ 🎅 ❄ ⭐
+    </div>
 </div>
+
+<!-- Existing project scripts -->
 
 <script src="js/puzzle.js"></script>
 <script src="js/features.js"></script>
-<script src="js/multiplayer.js"></script>
+<script src="js/reindeer-mechanics.js"></script>
 
 <script>
+/* SWITCH BETWEEN GAME MODES */
+
 const storyMode = document.getElementById("story-mode");
 const multiplayerMode = document.getElementById("multiplayer-mode");
 
@@ -158,102 +241,402 @@ const multiplayerButton = document.getElementById("multiplayer-mode-button");
 let currentMode = "story";
 
 storyButton.addEventListener("click", function () {
-currentMode = "story";
-storyMode.hidden = false;
-multiplayerMode.hidden = true;
+    currentMode = "story";
+    storyMode.hidden = false;
+    multiplayerMode.hidden = true;
 });
 
 multiplayerButton.addEventListener("click", function () {
-currentMode = "multiplayer";
-storyMode.hidden = true;
-multiplayerMode.hidden = false;
+    currentMode = "multiplayer";
+    storyMode.hidden = true;
+    multiplayerMode.hidden = false;
 });
+
+
+/* CHRISTMAS STORY MODE */
 
 const chapters = [
-"The North Pole lights begin to fade. Help Santa prepare for Christmas!",
-"You found the first missing gift. The reindeer are ready to help!",
-"The workshop is covered in snow. Help the elves repair the gift machine.",
-"The final sleigh route is blocked. Help Santa clear the way!",
-"The gifts are delivered and Christmas is saved. Thank you for helping!"
+    {
+        title: "Chapter 1: The North Pole",
+        text: "The North Pole lights begin to fade. Santa needs your help preparing for Christmas!",
+        objective: "Complete the first puzzle to help Santa restore the North Pole."
+    },
+    {
+        title: "Chapter 2: The Missing Gifts",
+        text: "You found the first missing gift. The reindeer are ready to help you search the snowy village!",
+        objective: "Solve the next puzzle to recover the missing gifts."
+    },
+    {
+        title: "Chapter 3: The Workshop",
+        text: "The workshop is covered in snow. Help the elves repair the broken gift machine!",
+        objective: "Complete the puzzle to get the workshop ready."
+    },
+    {
+        title: "Chapter 4: The Sleigh Route",
+        text: "The final sleigh route is blocked. Santa needs your help clearing the way!",
+        objective: "Solve the puzzle so Santa can deliver the presents."
+    },
+    {
+        title: "Chapter 5: Christmas Saved!",
+        text: "The gifts are delivered and Christmas is saved. Thank you for helping the North Pole!",
+        objective: "You completed the Christmas Story!"
+    }
 ];
-
-async function loadStory() {
-try {
-const response = await fetch("api/features.php", {
-credentials: "same-origin"
-});
-
-const data = await response.json();
-
-if (!response.ok || !data.ok) {
-throw new Error(data.error || "Could not load story.");
-}
-
-const chapter = Number(data.story.chapter);
-
-document.getElementById("story-progress").textContent = "Chapter " + chapter + " of 5";
-
-document.getElementById("story-text").textContent = chapters[chapter - 1];
-
-} catch (error) {
-document.getElementById("story-text").textContent =
-error.message;
-}
-}
 
 let storyRunId = Date.now().toString();
 let storyCompleted = false;
 
-document.getElementById("shuffle-button").addEventListener("click", function () {
-storyRunId = Date.now().toString() + Math.random().toString();
-storyCompleted = false;
-});
+async function loadStory() {
+    try {
+        const response = await fetch("api/features.php", {
+            credentials: "same-origin"
+        });
 
-const gameMessage = document.getElementById("game-message");
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Could not load story progress.");
+        }
+
+        const chapterNumber = Number(data.story.chapter);
+        const chapter = chapters[Math.min(chapterNumber - 1, 4)];
+
+        document.getElementById("story-progress").textContent =
+            chapter.title;
+
+        document.getElementById("story-text").textContent =
+            chapter.text;
+
+        document.getElementById("story-objective").textContent =
+            chapter.objective;
+
+        if (chapterNumber >= 5) {
+            document.getElementById("story-objective").textContent =
+                "All five chapters are complete. Merry Christmas!";
+        }
+
+    } catch (error) {
+        document.getElementById("story-text").textContent = error.message;
+    }
+}
+
+document.getElementById("shuffle-button").addEventListener("click", function () {
+    storyRunId = Date.now().toString() + Math.random().toString();
+    storyCompleted = false;
+});
 
 const storyObserver = new MutationObserver(async function () {
-if (currentMode !== "story" || storyCompleted) return;
+    if (currentMode !== "story" || storyCompleted) return;
 
-if (gameMessage.textContent.toLowerCase().includes("solved")) {
-storyCompleted = true;
+    const message = document.getElementById("game-message").textContent;
 
-try {
-const response = await fetch("api/features.php", {
-method: "POST",
-credentials: "same-origin",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify({
-action: "story_complete",
-run_id: storyRunId
-})
+    if (!message.toLowerCase().includes("solved")) return;
+
+    storyCompleted = true;
+
+    try {
+        const response = await fetch("api/features.php", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                action: "story_complete",
+                run_id: storyRunId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Could not save story progress.");
+        }
+
+        await loadStory();
+
+        document.getElementById("feature-message").textContent =
+            data.advanced
+                ? "Chapter completed! Your story progress was saved."
+                : "You have completed all five chapters!";
+
+    } catch (error) {
+        document.getElementById("feature-message").textContent =
+            error.message;
+    }
 });
 
-const data = await response.json();
-
-if (!response.ok || !data.ok) {
-throw new Error(data.error || "Could not update story.");
-}
-
-await loadStory();
-
-document.getElementById("story-text").textContent += " Your story progress has been saved!";
-
-} catch (error) {
-document.getElementById("feature-message").textContent =
-error.message;
-}
-}
-});
-
-storyObserver.observe(gameMessage, {
-childList: true,
-characterData: true,
-subtree: true
+storyObserver.observe(document.getElementById("game-message"), {
+    childList: true,
+    characterData: true,
+    subtree: true
 });
 
 loadStory();
+
+
+const matchStatus = document.getElementById("match-status");
+const matchInfo = document.getElementById("match-info");
+const matchBoard = document.getElementById("match-puzzle-board");
+const matchMessage = document.getElementById("match-board-message");
+const matchResult = document.getElementById("match-result");
+const findMatchButton = document.getElementById("find-match");
+
+let currentMatchId = null;
+let matchVersion = 0;
+let matchSize = 4;
+let matchMoves = 0;
+let matchStartTime = null;
+let matchPollTimer = null;
+let matchFinished = false;
+let matchBoardState = [];
+
+async function matchRequest(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        ...options
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+        throw new Error(data.error || "Multiplayer request failed.");
+    }
+
+    return data;
+}
+
+async function findMatch() {
+    if (matchPollTimer) {
+        clearInterval(matchPollTimer);
+        matchPollTimer = null;
+    }
+
+    findMatchButton.disabled = true;
+    matchStatus.textContent = "Searching for another player...";
+    matchInfo.textContent = "";
+    matchResult.textContent = "";
+    matchMessage.textContent = "Waiting for an opponent...";
+    matchBoard.innerHTML = "";
+
+    currentMatchId = null;
+    matchFinished = false;
+    matchMoves = 0;
+    matchStartTime = null;
+
+    matchSize = Number(document.getElementById("match-size").value);
+
+    const settings = {
+        board_size: matchSize,
+        image_mode: document.getElementById("match-mode").value,
+        competition: document.getElementById("competition-type").value
+    };
+
+    try {
+        const result = await matchRequest("api/match.php?action=join", {
+            method: "POST",
+            body: JSON.stringify(settings)
+        });
+
+        currentMatchId = result.match_id;
+
+        matchStatus.textContent = result.status === "waiting"
+            ? "Waiting for another player to join..."
+            : "Opponent found! The match has started.";
+
+        matchPollTimer = setInterval(refreshMatch, 1200);
+
+        await refreshMatch();
+
+    } catch (error) {
+        matchStatus.textContent = error.message;
+        findMatchButton.disabled = false;
+    }
+}
+
+function renderMatchBoard(board) {
+    matchBoard.innerHTML = "";
+    matchBoard.style.gridTemplateColumns =
+        "repeat(" + matchSize + ", 1fr)";
+
+    const image = document.getElementById("match-mode").value;
+
+    if (typeof window.getPuzzlePicture !== "function") {
+        matchMessage.textContent = "Could not load the puzzle picture.";
+        return;
+    }
+
+    const picture = "url('data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(window.getPuzzlePicture(image)) + "')";
+
+    board.forEach(function (tile, index) {
+        const button = document.createElement("button");
+
+        button.className = "match-tile";
+
+        if (tile === 0) {
+            button.classList.add("empty");
+            button.disabled = true;
+            button.setAttribute("aria-label", "Empty space");
+        } else {
+            const pictureIndex = tile - 1;
+            const row = Math.floor(pictureIndex / matchSize);
+            const column = pictureIndex % matchSize;
+
+            button.style.backgroundImage = picture;
+            button.style.backgroundSize =
+                (matchSize * 100) + "% " + (matchSize * 100) + "%";
+
+            button.style.backgroundPosition =
+                (column / (matchSize - 1) * 100) + "% " +
+                (row / (matchSize - 1) * 100) + "%";
+
+            button.setAttribute("aria-label", "Move tile " + tile);
+
+            button.addEventListener("click", function () {
+                moveMatchTile(index);
+            });
+        }
+
+        matchBoard.appendChild(button);
+    });
+}
+
+async function refreshMatch() {
+    if (!currentMatchId) return;
+
+    try {
+        const result = await matchRequest(
+            "api/match.php?action=status&id=" + currentMatchId
+        );
+
+        const match = result.match;
+
+        matchVersion = Number(match.version);
+        matchBoardState = match.board;
+
+        const isPlayerOne =
+            Number(match.current_user_id) === Number(match.player_one_id);
+
+        const yourCompleted = isPlayerOne
+            ? Number(match.completed_one)
+            : Number(match.completed_two);
+
+        const opponentCompleted = isPlayerOne
+            ? Number(match.completed_two)
+            : Number(match.completed_one);
+
+        matchInfo.textContent =
+            match.player_one + " vs " +
+            (match.player_two || "Waiting for player") +
+            " | Your moves: " + match.your_moves +
+            " | Opponent moves: " + match.opponent_moves;
+
+        if (match.status === "waiting") {
+            matchStatus.textContent = "Waiting for another player...";
+            matchMessage.textContent =
+                "Your puzzle will become playable when an opponent joins.";
+        } else if (match.status === "finished") {
+            matchStatus.textContent = "Match finished.";
+
+            if (Number(match.winner_id) === Number(match.current_user_id)) {
+                matchResult.textContent = "Congratulations! You won the match!";
+            } else {
+                matchResult.textContent = "Your opponent won this match.";
+            }
+
+            matchFinished = true;
+            matchMessage.textContent = "This match is complete.";
+            clearInterval(matchPollTimer);
+            matchPollTimer = null;
+            findMatchButton.disabled = false;
+
+        } else if (yourCompleted) {
+            matchStatus.textContent = "You finished! Waiting for your opponent.";
+            matchMessage.textContent =
+                "Your puzzle is complete. Waiting for the other player.";
+
+        } else {
+            matchStatus.textContent = "Match in progress!";
+            matchMessage.textContent =
+                "Move the tiles to complete your puzzle.";
+        }
+
+        if (!matchFinished) {
+            renderMatchBoard(match.board);
+        }
+
+        if (match.status === "active" && yourCompleted && opponentCompleted) {
+            matchMessage.textContent = "Both players have completed the puzzle.";
+        }
+
+    } catch (error) {
+        matchStatus.textContent = error.message;
+    }
+}
+
+async function moveMatchTile(index) {
+    if (!currentMatchId || matchFinished) return;
+
+    const empty = matchBoardState.indexOf(0);
+
+    const row = Math.floor(index / matchSize);
+    const column = index % matchSize;
+
+    const emptyRow = Math.floor(empty / matchSize);
+    const emptyColumn = empty % matchSize;
+
+    const distance =
+        Math.abs(row - emptyRow) + Math.abs(column - emptyColumn);
+
+    if (distance !== 1) return;
+
+    if (matchStartTime === null) {
+        matchStartTime = Date.now();
+    }
+
+    const elapsed = Math.floor((Date.now() - matchStartTime) / 1000);
+
+    try {
+        const result = await matchRequest("api/match_move.php", {
+            method: "POST",
+            body: JSON.stringify({
+                match_id: currentMatchId,
+                from: index,
+                to: empty,
+                version: matchVersion,
+                elapsed: elapsed
+            })
+        });
+
+        matchBoardState = result.board;
+        matchVersion = Number(result.version);
+        matchMoves = Number(result.moves);
+
+        if (result.completed) {
+            matchMessage.textContent = "You solved your multiplayer puzzle!";
+        }
+
+        await refreshMatch();
+
+    } catch (error) {
+        matchStatus.textContent = error.message;
+
+        if (error.message.toLowerCase().includes("out of date")) {
+            await refreshMatch();
+        }
+    }
+}
+
+findMatchButton.addEventListener("click", findMatch);
+
+window.addEventListener("beforeunload", function () {
+if (matchPollTimer) clearInterval(matchPollTimer);
+});
+
 </script>
 
 </body>

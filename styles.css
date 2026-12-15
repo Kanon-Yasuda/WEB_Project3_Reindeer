@@ -168,3 +168,211 @@ footer {
         padding: 10px;
     }
 }
+
+.mode-buttons {
+    text-align: center;
+    margin: 20px;
+}
+
+.story-box,
+.multiplayer-box,
+.feature-box {
+    background-color: white;
+    border: 2px solid lightblue;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 750px;
+}
+
+.story-box {
+    border-color: crimson;
+}
+
+.story-box p {
+    line-height: 1.6;
+}
+
+.game-panel {
+    margin-bottom: 25px;
+}
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-controls select {
+    padding: 8px;
+    border: 1px solid lightblue;
+    border-radius: 5px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    font-weight: bold;
+}
+
+.puzzle-board,
+.match-puzzle-board {
+    display: grid;
+    width: min(90vw, 600px);
+    aspect-ratio: 1;
+    margin: 20px auto;
+    gap: 3px;
+    background-color: darkgreen;
+    border: 4px solid darkgreen;
+}
+
+.puzzle-tile,
+.match-tile {
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 1px solid white;
+    border-radius: 0;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.puzzle-tile.empty,
+.match-tile.empty {
+    background-color: snow;
+    cursor: default;
+}
+
+.puzzle-tile:focus,
+.match-tile:focus {
+    outline: 3px solid gold;
+    outline-offset: -3px;
+}
+
+.movable-tile,
+.hint-tile {
+    outline: 3px solid gold !important;
+    outline-offset: -3px;
+}
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 15px;
+}
+
+#game-message,
+#feature-message,
+#match-status {
+    min-height: 24px;
+    color: crimson;
+    font-weight: bold;
+}
+
+#match-puzzle-board {
+    max-width: 550px;
+}
+
+#match-info {
+    font-weight: bold;
+}
+
+#match-board {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    text-align: center;
+    font-size: 45px;
+    background-color: transparent;
+}
+
+#celebration.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: holiday-celebration 2.5s ease;
+}
+
+#celebration-message {
+    background-color: darkgreen;
+    color: white;
+    border: 4px solid gold;
+    border-radius: 15px;
+    padding: 25px;
+    font-size: 25px;
+}
+
+@keyframes holiday-celebration {
+    0% { opacity: 0; transform: scale(.7); }
+    25% { opacity: 1; transform: scale(1.1); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; }
+}
+
+body[data-theme="night"] {
+    background-color: darkslategray;
+    color: white;
+}
+
+body[data-theme="night"] .game-panel,
+body[data-theme="night"] .story-box,
+body[data-theme="night"] .multiplayer-box,
+body[data-theme="night"] .feature-box {
+    background-color: midnightblue;
+    color: white;
+}
+
+body[data-theme="festive"] {
+    background-color: mistyrose;
+}
+
+body[data-theme="festive"] header {
+    background-color: crimson;
+}
+
+body[data-theme="day"] {
+    background-color: snow;
+    color: darkgreen;
+}
+
+body[data-theme="day"] header {
+    background-color: darkgreen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .game-stats {
+        gap: 15px;
+    }
+
+    .game-panel {
+        padding: 10px;
+    }
+
+    .game-controls {
+        flex-direction: column;
+    }
+}
