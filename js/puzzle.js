@@ -178,7 +178,7 @@ finishGame();
 }
 
 function shuffleBoard() {
-const empty = tiles.indexOf(0);
+let empty = tiles.indexOf(0);
 let previous = -1;
 
 for (let i = 0; i < size * size * 30; i++) {
