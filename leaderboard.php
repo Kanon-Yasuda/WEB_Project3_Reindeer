@@ -26,7 +26,7 @@ $scores = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <a href="login.html">Login</a>
 <a href="register.html">Sign Up</a>
 <a href="game.html">Play Game</a>
-<a href="leaderboard.html">Leaderboard</a>
+<a href="leaderboard.php">Leaderboard</a>
 </nav>
 </header>
 

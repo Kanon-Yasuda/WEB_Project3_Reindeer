@@ -83,7 +83,7 @@ timerDisplay.textContent = formatTime(seconds);
 }
 
 function startTimer() {
-if (started) return;
+if (started || finished) return;
 
 started = true;
 
@@ -95,6 +95,7 @@ updateTimer();
 
 function stopTimer() {
 clearInterval(timer);
+timer = null;
 }
 
 function solved() {
@@ -203,10 +204,6 @@ tiles[next] = 0;
 previous = empty;
 empty = next;
 }
-
-if (solved()) {
-shuffleBoard();
-}
 }
 
 function newGame() {
@@ -255,23 +252,19 @@ renderBoard();
 }
 
 async function finishGame() {
-fetch("api/save_score.php", {
-method: "POST",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify({
-moves: moves,
-time: elapsedTime
-})
-});
+if (finished) return;
+
+finished = true;
+stopTimer();
 
 message.textContent = "You solved the puzzle! Great job!";
 
 try {
 const response = await fetch("api/save_score.php", {
 method: "POST",
-headers: {"Content-Type": "application/json"},
+headers: {
+"Content-Type": "application/json"
+},
 body: JSON.stringify({
 board_size: size,
 image_mode: imageSelect.value,
@@ -282,7 +275,8 @@ time_seconds: seconds
 
 const result = await response.json();
 
-if (!response.ok) { message.textContent += " " + (result.error || "Your score could not be saved.");
+if (!response.ok) {
+message.textContent += " " + (result.error || "Your score could not be saved.");
 } else {
 message.textContent += " Your score was saved!";
 }
@@ -300,6 +294,14 @@ sizeSelect.addEventListener("change", newGame);
 imageSelect.addEventListener("change", renderBoard);
 
 document.addEventListener("keydown", function (event) {
+
+if (event.target === sizeSelect || event.target === imageSelect) {
+if (event.key.startsWith("Arrow")) {
+event.preventDefault();
+}
+return;
+}
+
 const empty = tiles.indexOf(0);
 const row = Math.floor(empty / size);
 const column = empty % size;
