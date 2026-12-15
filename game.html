@@ -58,7 +58,124 @@ Press Shuffle to start!
 </section>
 </main>
 
+<div id="celebration" aria-hidden="true">
+<span>❄</span><span>🎁</span><span>❄</span>
+<span>⭐</span><span>🎄</span><span>❄</span>
+<span>🎁</span><span>⭐</span><span>❄</span>
+<span>🎄</span><span>❄</span><span>🎁</span>
+</div>
+
 <script src="js/puzzle.js"></script>
+<script src="js/features.js"></script>
+<script src="js/multiplayer.js"></script>
+
+<script>
+const storyMode = document.getElementById("story-mode");
+const multiplayerMode = document.getElementById("multiplayer-mode");
+
+const storyButton = document.getElementById("story-mode-button");
+const multiplayerButton = document.getElementById("multiplayer-mode-button");
+
+let currentMode = "story";
+
+storyButton.addEventListener("click", function () {
+currentMode = "story";
+storyMode.hidden = false;
+multiplayerMode.hidden = true;
+});
+
+multiplayerButton.addEventListener("click", function () {
+currentMode = "multiplayer";
+storyMode.hidden = true;
+multiplayerMode.hidden = false;
+});
+
+const chapters = [
+"The North Pole lights begin to fade. Help Santa prepare for Christmas!",
+"You found the first missing gift. The reindeer are ready to help!",
+"The workshop is covered in snow. Help the elves repair the gift machine.",
+"The final sleigh route is blocked. Help Santa clear the way!",
+"The gifts are delivered and Christmas is saved. Thank you for helping!"
+];
+
+async function loadStory() {
+try {
+const response = await fetch("api/features.php", {
+credentials: "same-origin"
+});
+
+const data = await response.json();
+
+if (!response.ok || !data.ok) {
+throw new Error(data.error || "Could not load story.");
+}
+
+const chapter = Number(data.story.chapter);
+
+document.getElementById("story-progress").textContent = "Chapter " + chapter + " of 5";
+
+document.getElementById("story-text").textContent = chapters[chapter - 1];
+
+} catch (error) {
+document.getElementById("story-text").textContent =
+error.message;
+}
+}
+
+let storyRunId = Date.now().toString();
+let storyCompleted = false;
+
+document.getElementById("shuffle-button").addEventListener("click", function () {
+storyRunId = Date.now().toString() + Math.random().toString();
+storyCompleted = false;
+});
+
+const gameMessage = document.getElementById("game-message");
+
+const storyObserver = new MutationObserver(async function () {
+if (currentMode !== "story" || storyCompleted) return;
+
+if (gameMessage.textContent.toLowerCase().includes("solved")) {
+storyCompleted = true;
+
+try {
+const response = await fetch("api/features.php", {
+method: "POST",
+credentials: "same-origin",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+action: "story_complete",
+run_id: storyRunId
+})
+});
+
+const data = await response.json();
+
+if (!response.ok || !data.ok) {
+throw new Error(data.error || "Could not update story.");
+}
+
+await loadStory();
+
+document.getElementById("story-text").textContent += " Your story progress has been saved!";
+
+} catch (error) {
+document.getElementById("feature-message").textContent =
+error.message;
+}
+}
+});
+
+storyObserver.observe(gameMessage, {
+childList: true,
+characterData: true,
+subtree: true
+});
+
+loadStory();
+</script>
 
 </body>
 </html>
