@@ -16,6 +16,23 @@
 </nav>
 </header>
 
+<div class="mode-buttons">
+<button id="story-mode-button">Single Player Story</button>
+<button id="multiplayer-mode-button">Multiplayer</button>
+</div>
+
+
+<section id="story-mode" class="game-panel">
+
+<h2>Christmas Story Mode</h2>
+
+<div class="story-box">
+<h3 id="story-progress">Chapter 1 of 5</h3>
+<p id="story-text">
+Help Santa prepare for Christmas!
+</p>
+</div>
+
 <main class="game-page">
 <section class="game-panel">
 <h2>Holiday Puzzle Challenge</h2>
@@ -52,9 +69,71 @@ aria-label="Sliding puzzle board"></div>
 <button id="reset-button">Reset</button>
 </div>
 
+<div class="game-buttons">
+<button id="hint-button">Use Hint</button>
+<button id="power-shuffle-button">Shuffle Power-up</button>
+<button id="sound-button">Start Music</button>
+<button id="stop-sound-button">Stop Music</button>
+</div>
+
+<label for="theme-select">Theme:</label>
+<select id="theme-select">
+<option value="auto">Automatic</option>
+<option value="day">Day</option>
+<option value="night">Night</option>
+<option value="festive">Festive</option>
+</select>
+
+<p id="powerup-count"></p>
+<p id="gift-list"></p>
+<p id="feature-message" role="status"></p>
+
 <p id="game-message" role="status" aria-live="polite">
 Press Shuffle to start!
 </p>
+</section>
+
+<section id="multiplayer-mode" class="game-panel" hidden>
+
+<h2>Play Against Another Reindeer!</h2>
+<p>Find another player and compete to solve the same puzzle.</p>
+
+<div class="game-controls">
+<label for="match-size">Board Size:</label>
+<select id="match-size">
+<option value="3">3 x 3</option>
+<option value="4" selected>4 x 4</option>
+<option value="6">6 x 6</option>
+<option value="8">8 x 8</option>
+<option value="10">10 x 10</option>
+</select>
+
+<label for="match-mode">Picture:</label>
+<select id="match-mode">
+<option value="tree">Christmas Tree</option>
+<option value="snowman">Snowman</option>
+<option value="reindeer">Reindeer</option>
+</select>
+
+<label for="competition-type">Competition:</label>
+<select id="competition-type">
+<option value="speed">Fastest Time</option>
+<option value="moves">Fewest Moves</option>
+</select>
+</div>
+
+<button id="find-match">Find Match</button>
+
+<h3>Match Status</h3>
+<p id="match-status" role="status" aria-live="polite">
+Choose your settings and find an opponent.
+</p>
+
+<p id="match-info"></p>
+        
+<h3>Match Board</h3>
+<pre id="match-board" aria-label="Multiplayer board"></pre>
+
 </section>
 </main>
 
